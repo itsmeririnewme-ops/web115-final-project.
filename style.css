@@ -1,0 +1,99 @@
+
+/* The Lost Explorer - Jungle Adventure Theme */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #10291e, #294d35);
+    color: #f4ead7;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px;
+}
+
+h1 {
+    color: #e8c46c;
+    font-size: 2.5rem;
+    text-shadow: 2px 3px 5px #000;
+}
+
+p {
+    max-width: 750px;
+    margin: 15px auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+#story-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 360px;
+    object-fit: cover;
+    margin: 25px auto;
+    border: 3px solid #c69c48;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px #0008;
+}
+
+button {
+    background-color: #c69c48;
+    color: #17291d;
+    border: 2px solid #e8c46c;
+    border-radius: 8px;
+    padding: 12px 22px;
+    margin: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #f1d384;
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#restart-button {
+    background-color: #365e49;
+    color: white;
+}
+
+#restart-button:hover {
+    background-color: #487b60;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    button {
+        width: 90%;
+        max-width: 350px;
+    }
+}
+  
