@@ -17,24 +17,26 @@ body {
 
 h1 {
     color: #e8c46c;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    margin: 10px 0 15px;
     text-shadow: 2px 3px 5px #000;
 }
 
 p {
-    max-width: 750px;
-    margin: 15px auto;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    max-width: 800px;
+    margin: 10px auto;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
 #story-image {
     display: block;
     width: 100%;
-    max-width: 650px;
-    max-height: 360px;
-    object-fit: cover;
-    margin: 25px auto;
+    max-width: 480px;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
+    margin: 12px auto;
     border: 3px solid #c69c48;
     border-radius: 12px;
     box-shadow: 0 8px 20px #0008;
