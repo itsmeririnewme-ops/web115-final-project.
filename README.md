@@ -47,3 +47,9 @@ flowchart TD
     O -->|Rescue Dr. Reed| P["Ending 1: Mystery solved, Dr. Reed rescued (Good Ending)"]
     O -->|Grab the artifact| L
 ```
+
+## Credits and Citations
+
+- Scene images: [ask Hdung where they came from, e.g. Unsplash]
+- Sound effect: Google Actions Sound Library (actions.google.com/sounds)
+- Flowchart: made with Mermaid (mermaid.js.org)
