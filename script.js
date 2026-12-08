@@ -59,6 +59,10 @@ codeMessage.style.display = "none";
 tooltip.style.display = "none";
 tooltip.textContent = "";
 
+// IDs so style.css can move the status and timer higher on the page.
+gameStats.id = "game-status";
+timerDisplay.id = "game-timer";
+
 document.body.appendChild(gameStats);
 document.body.appendChild(inventoryDisplay);
 document.body.appendChild(healthLabel);
@@ -77,7 +81,9 @@ codeContainer.appendChild(codeInput);
 codeContainer.appendChild(codeButton);
 codeContainer.appendChild(codeMessage);
 
-document.body.appendChild(codeContainer);
+// Put the code box right above the choice buttons so players can find it.
+let buttonsDiv = document.getElementById("buttons");
+document.body.insertBefore(codeContainer, buttonsDiv);
 
 // Basic inline styling for the elements created by JavaScript.
 gameStats.style.padding = "10px";
@@ -159,63 +165,63 @@ let scenes = {
         "As the sun begins to set, Bentley reaches Dr. George Reed's abandoned campsite deep in the Amazon rainforest. Reed, a famous adventurer, vanished weeks ago.",
         "Among the remains of the camp, Bentley notices a worn leather journal and a mysterious map. The final journal entry reads: 'The greatest treasure is not always the one we seek.'",
         "Two paths lie ahead. A trail of footprints disappears into the jungle, while an ancient stone pathway leads toward distant ruins. Which way should Bentley go?",
-        "https://placehold.co/600x400?text=Abandoned+Campsite"
+        "campsite.jpeg"
     ),
 
     crossroads: new StoryScene(
         "Bentley travels deeper into the rainforest and reaches a crossroads. Thick vines hang from the trees, and strange shadows move across the ground.",
         "A wooden marker bears a compass-like symbol. Beneath it, someone has carved a warning: 'Fear can lead you away from your purpose.' The message may have been left by Dr. Reed.",
         "One trail leads toward a hidden cave behind the vines. The other follows an ancient stone road toward the ruins.",
-        "https://placehold.co/600x400?text=Whispering+Crossroads"
+        "crossroads.jpeg"
     ),
 
     cave: new StoryScene(
         "Behind a curtain of vines, Bentley discovers a cold cave. Water drips from the ceiling, and a still pool reflects a narrow opening high above.",
         "Beside the pool lies Dr. Reed's old compass. Its needle spins wildly. A message carved into the stone reads: 'When the path is unclear, remember why you began.'",
         "Bentley can take the compass and continue toward the forgotten path, explore the pool, or return to the crossroads.",
-        "https://placehold.co/600x400?text=Cave+of+Reflections"
+        "cave.jpeg"
     ),
 
     forgottenPath: new StoryScene(
         "The weathered stone pathway is covered in moss and tangled roots. Carvings along the stones show scenes from an ancient civilization.",
         "A monument depicts travelers carrying gold toward a temple and later leaving empty-handed. An inscription reads: 'Those who seek everything may forget what they already possess.'",
         "Beneath the monument, Bentley spots an opening containing a weathered parchment. The ancient temple can be seen in the distance.",
-        "https://placehold.co/600x400?text=Forgotten+Path"
+        "path.jpeg"
     ),
 
     temple: new StoryScene(
         "Bentley reaches a towering temple entrance hidden beneath thick jungle vines. Its stone doors are covered with unfamiliar symbols.",
         "Inside the chamber stands a golden statue and a locked stone door. An inscription warns that only someone who understands the temple's message may continue.",
         "A voice seems to call from somewhere beyond the locked door. Bentley must study the clues and enter the correct four-digit code.",
-        "https://placehold.co/600x400?text=Temple+of+Choices"
+        "temple.jpeg"
     ),
 
     finalDecision: new StoryScene(
         "Beyond the chamber, Bentley finds Dr. George Reed alive but trapped. The ground shakes, and ancient mechanisms begin closing the exits.",
         "Dr. Reed warns that they have only moments to escape. A golden artifact rests on a pedestal nearby.",
         "Bentley must make one final decision: rescue Dr. Reed, escape alone, or take the artifact.",
-        "https://placehold.co/600x400?text=Final+Decision"
+        "decision.jpeg"
     ),
 
     goodEnding: new StoryScene(
         "Bentley chooses Dr. Reed over the golden artifact and frees him from the chamber.",
         "Together, they race through the collapsing temple and reach the rainforest as the sun rises.",
         "They leave the artifact behind. Bentley understands that friendship, courage, and life are greater treasures than gold.",
-        "https://placehold.co/600x400?text=The+Greatest+Treasure"
+        "success.jpeg"
     ),
 
     escapeEnding: new StoryScene(
         "Bentley finds a narrow escape route, but the passage to Dr. Reed collapses before he can reach him.",
         "Bentley escapes the temple with whatever clues he managed to collect. The mystery of the ancient civilization remains unsolved.",
         "He survives, but he knows that courage does not always guarantee success. Dr. Reed is still missing.",
-        "https://placehold.co/600x400?text=The+Unanswered+Mystery"
+        "mystery.jpeg"
     ),
 
     badEnding: new StoryScene(
         "Bentley reaches for the golden artifact. The moment he touches it, an ancient mechanism groans to life.",
         "The floor shakes and the stone doors begin to seal. Bentley cannot reach the exit in time.",
         "He realizes too late that his desire for treasure has cost him everything. The temple keeps its secrets.",
-        "https://placehold.co/600x400?text=The+Price+of+Desire"
+        "failure.jpeg"
     )
 };
 
@@ -451,6 +457,13 @@ codeButton.addEventListener("click", function() {
 
         player.loseSanity(5);
         updateStats();
+    }
+});
+
+// Pressing Enter in the code box works the same as clicking Submit Code.
+codeInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        codeButton.click();
     }
 });
 
